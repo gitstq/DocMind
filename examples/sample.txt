@@ -1,0 +1,30 @@
+DocMind - Lightweight Local Document Intelligent Q&A Engine
+
+What is DocMind?
+DocMind is a powerful command-line tool that allows you to index and search through your local documents intelligently. It uses a lightweight TF-IDF based vector index for fast and accurate document retrieval.
+
+Key Features:
+- Zero external dependencies for core functionality
+- Support for multiple document formats: TXT, MD, JSON, PDF
+- Local vector indexing with TF-IDF similarity
+- Interactive Q&A mode
+- Offline-first design
+- Easy to use CLI interface
+
+How does it work?
+1. Add your documents to the index using the 'add' command
+2. Ask questions using the 'ask' command
+3. DocMind will search through your indexed documents and return relevant excerpts
+
+Why use DocMind?
+- Privacy: All processing happens locally on your machine
+- Speed: Lightweight index means fast searches
+- Simplicity: No complex setup required
+- Flexibility: Works with various document formats
+
+Getting Started:
+1. Install: pip install docmind
+2. Add documents: docmind add ./your-documents
+3. Ask questions: docmind ask "your question here"
+
+For more information, visit: https://github.com/gitstq/DocMind

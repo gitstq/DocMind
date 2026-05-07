@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docmind"
+version = "1.0.0"
+description = "🧠 DocMind - Lightweight Local Document Intelligent Q&A Engine"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "gitstq", email = "gitstq@users.noreply.github.com"}
+]
+maintainers = [
+    {name = "gitstq", email = "gitstq@users.noreply.github.com"}
+]
+keywords = [
+    "document",
+    "qa",
+    "rag",
+    "search",
+    "cli",
+    "vector-index",
+    "local",
+    "offline",
+    "pdf",
+    "markdown"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Indexing",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pdfplumber>=0.10.0"]
+llm = ["openai>=1.0.0", "anthropic>=0.18.0"]
+all = ["pdfplumber>=0.10.0", "openai>=1.0.0", "anthropic>=0.18.0"]
+dev = ["pytest>=7.0.0", "black>=23.0.0", "mypy>=1.0.0"]
+
+[project.scripts]
+docmind = "docmind:main"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/DocMind"
+Documentation = "https://github.com/gitstq/DocMind#readme"
+Repository = "https://github.com/gitstq/DocMind.git"
+Issues = "https://github.com/gitstq/DocMind/issues"
+Changelog = "https://github.com/gitstq/DocMind/releases"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["docmind*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

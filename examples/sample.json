@@ -1,0 +1,119 @@
+{
+  "title": "DocMind API Reference",
+  "version": "1.0.0",
+  "description": "API documentation for DocMind components",
+  "modules": [
+    {
+      "name": "docmind",
+      "classes": [
+        {
+          "name": "Config",
+          "description": "Configuration settings for DocMind",
+          "attributes": [
+            "index_dir",
+            "chunk_size",
+            "chunk_overlap",
+            "max_results",
+            "supported_formats"
+          ]
+        },
+        {
+          "name": "Document",
+          "description": "Represents a parsed document",
+          "attributes": [
+            "id",
+            "title",
+            "content",
+            "source",
+            "file_type",
+            "chunks",
+            "metadata"
+          ]
+        },
+        {
+          "name": "DocumentManager",
+          "description": "Manages document indexing and retrieval",
+          "methods": [
+            "add_file",
+            "add_directory",
+            "remove_file",
+            "list_documents",
+            "ask",
+            "get_stats"
+          ]
+        },
+        {
+          "name": "SimpleVectorIndex",
+          "description": "Lightweight TF-IDF vector index",
+          "methods": [
+            "add_document",
+            "remove_document",
+            "search",
+            "get_stats"
+          ]
+        },
+        {
+          "name": "QAEngine",
+          "description": "Intelligent Q&A engine",
+          "methods": [
+            "ask"
+          ]
+        }
+      ]
+    }
+  ],
+  "supported_formats": [
+    {
+      "extension": ".txt",
+      "parser": "TextParser",
+      "description": "Plain text files"
+    },
+    {
+      "extension": ".md",
+      "parser": "MarkdownParser",
+      "description": "Markdown files with title extraction"
+    },
+    {
+      "extension": ".json",
+      "parser": "JSONParser",
+      "description": "JSON files with smart parsing"
+    },
+    {
+      "extension": ".pdf",
+      "parser": "PDFParser",
+      "description": "PDF files (requires pdfplumber)"
+    }
+  ],
+  "cli_commands": [
+    {
+      "command": "add",
+      "description": "Add documents to the index",
+      "options": ["--recursive", "-r"]
+    },
+    {
+      "command": "remove",
+      "description": "Remove a document from the index"
+    },
+    {
+      "command": "ask",
+      "description": "Ask a question about indexed documents",
+      "options": ["--max-results", "-n"]
+    },
+    {
+      "command": "list",
+      "description": "List all indexed documents"
+    },
+    {
+      "command": "stats",
+      "description": "Show index statistics"
+    },
+    {
+      "command": "interactive",
+      "description": "Start interactive Q&A session"
+    },
+    {
+      "command": "clear",
+      "description": "Clear the entire index"
+    }
+  ]
+}
